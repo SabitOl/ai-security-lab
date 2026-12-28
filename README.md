@@ -1,6 +1,4 @@
-# ai-security-lab
-
-AI Security Lab
+# AI Security Lab
 
 A 30-day hands-on project where I built a small customer-support chatbot on my own laptop, attacked it on purpose, and recorded what broke and what fixed it.
 
