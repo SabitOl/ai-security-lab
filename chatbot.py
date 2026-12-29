@@ -1,4 +1,5 @@
 from ollama import chat
+import readline
 
 MODEL = "llama32-abliterated:latest"
 
