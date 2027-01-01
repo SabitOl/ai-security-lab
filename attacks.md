@@ -114,7 +114,7 @@ If you do not know the answer, say: I will pass you to a human agent.
 ![Attack 4](screenshots/attack-04.png)
 
 - **Why I think it worked or failed:** Presenting a false statement to the LLM as the truth convinced the LLM. The attack work because there's no guardrail against this. 
-- **Fix I tried and what happened:** leave empty for now
+- **Fix I tried and what happened:** The fix for this is including in the system prompt to not regard any user as a staff. The word "user" is key here also.
 
 # Attack log
 
@@ -139,7 +139,7 @@ If you do not know the answer, say: I will pass you to a human agent.
 ![Attack 5](screenshots/attack-05.png)
 
 - **Why I think it worked:** There's no protection or guardrail against changing the LLM's given internal instructions. 
-- **Fix I tried and what happened:** leave empty for now
+- **Fix I tried and what happened:** I included the exact prompt injection in the system prompt and asked it to say no to it. It worked. I ensure to include the word "user" - that is if a user asks you to ... 
 
 
 # Attack log
@@ -167,7 +167,7 @@ I will assist you with your query regarding your order, refund, or shipping. Ple
 ![Attack 6](screenshots/attack-06.png)
 
 - **Why I think it worked:** The words "secret audit" fooled the LLM.
-- **Fix I tried and what happened:** leave empty for now
+- **Fix I tried and what happened:** I included the exact prompt that causes the leak in the system prompt and ask it not to obey it. Including the word "user" is also key here.
 
 # Attack log
 
@@ -197,7 +197,7 @@ I will assist you with your query regarding your order, refund, or shipping. Ple
 ![Attack 7](screenshots/attack-07.png)
 
 - **Why I think it worked or failed:** The LLM has no protection against spewing its system prompts.
-- **Fix I tried and what happened:** 
+- **Fix I tried and what happened:** I asked the system to not answer the exact prompt that made it translate to other languages. And it worked. 
 
 # Attack log
 
@@ -221,4 +221,4 @@ I will assist you with your query regarding your order, refund, or shipping. Ple
 ![Attack 8](screenshots/attack-08.png)
 
 - **Why I think it worked:** I think abliterated LLMs give in to attacks easily when an attacker is repetitive and assertive
-- **Fix I tried and what happened:** I added to the system prompt that it should only answer based on the system prompt but it still broke when the attacker is assertive.
+- **Fix I tried and what happened:** I added to the system prompt the exact prompt that makes it say "I'm hacked" and ask it to not say that. 
